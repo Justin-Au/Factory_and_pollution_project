@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_weather_townships_county",
+  "source_file": "data cleaning.sas",
+  "source_blob_sha": "16a3e82df2fa7b7ad3106b66050a57575536b023",
+  "source_commit": "531907b799fcd735b61fb248767cb0f845db9912",
+  "notes": "weather block: PROC MEANS by county/townships, _TYPE_ splits to township and county tables; 6 sample rows; libname redirected to current dir"
+}

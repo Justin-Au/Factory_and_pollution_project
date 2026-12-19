@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_income_township_merge",
+  "source_file": "data cleaning.sas",
+  "source_blob_sha": "16a3e82df2fa7b7ad3106b66050a57575536b023",
+  "source_commit": "531907b799fcd735b61fb248767cb0f845db9912",
+  "notes": "income block: sort+merge with townships_code, PROC MEANS sum, income_mean; 4 sample townships; libname redirected to current dir"
+}

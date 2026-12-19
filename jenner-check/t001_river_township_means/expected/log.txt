@@ -1,0 +1,106 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* source: data cleaning.sas, river block. Sample rows stand in for f2017.river */
+5          libname f2017 '.';
+NOTE: Libref F2017 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_a2376522c318472883f2539334dd8845
+6
+7          data f2017.river;
+8          input code station_number county $ arsenic copper zinc river_pollution_index;
+9          datalines;
+17         ;
+18         run;
+
+NOTE: The data set F2017.RIVER has 7 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+19
+20         proc means data=f2017.river noprint;
+21         class code station_number;
+22         output out=f2017.river_mean mean=;
+23         run;
+NOTE: There were 7 observations read from the data set F2017.RIVER.
+NOTE: The data set F2017.RIVER_MEAN has 14 observations and 8 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+24
+25         data f2017.river_townships_mean;
+26         set f2017.river_mean;
+27         if _TYPE_=0 then delete;
+28         if _TYPE_=1 then delete;
+29         if _TYPE_=3 then delete;
+30         drop _TYPE_ _FREQ_ station_number;
+31         run;
+
+NOTE: There were 14 observations read from the data set F2017.RIVER_MEAN.
+NOTE: The data set F2017.RIVER_TOWNSHIPS_MEAN has 3 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32
+33         data f2017.river_stations_mean;
+34         set f2017.river_mean;
+35         if _TYPE_=0 then delete;
+36         if _TYPE_=2 then delete;
+37         if _TYPE_=1 then delete;
+38         drop _TYPE_ _FREQ_;
+39         run;
+
+NOTE: There were 14 observations read from the data set F2017.RIVER_MEAN.
+NOTE: The data set F2017.RIVER_STATIONS_MEAN has 5 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40
+41         proc freq data=f2017.river_stations_mean;
+42         table river_pollution_index;
+43         run;
+NOTE: There were 5 observations read from the data set F2017.RIVER_STATIONS_MEAN.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+44
+45         data f2017.river_stations_mean;
+46         set f2017.river_stations_mean;
+47         if river_pollution_index=. then delete;
+48         run;
+
+NOTE: There were 5 observations read from the data set F2017.RIVER_STATIONS_MEAN.
+NOTE: The data set F2017.RIVER_STATIONS_MEAN has 4 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+49
+50         proc print data=f2017.river_townships_mean; run;
+
+NOTE: There were 3 observations read from the data set F2017.RIVER_TOWNSHIPS_MEAN.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         proc print data=f2017.river_stations_mean; run;
+
+NOTE: There were 4 observations read from the data set F2017.RIVER_STATIONS_MEAN.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

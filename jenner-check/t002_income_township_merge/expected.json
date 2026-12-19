@@ -1,0 +1,22 @@
+{
+  "_captured_at": "2026-12-19T14:35:05.234487Z",
+  "_captured_run_id": "r_774af26b11344d97b32f3838b2fecab7",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set F2017.TOWNSHIPS_CODE has 4 observations and 3 variables.",
+    "NOTE: The data set F2017.INCOME has 4 observations and 4 variables.",
+    "NOTE: There were 4 observations read from the data set F2017.INCOME.",
+    "NOTE: There were 4 observations read from the data set F2017.TOWNSHIPS_CODE."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "The variable mean in the DROP, KEEP, or RENAME list has never been referenced."
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+                                                   The Jenner System             14:34 Saturday, December 19, 2026     1
+
+                                                              household_    income_
+                                    Obs    code      sum         units        mean
+
+                                     1      101    5000000        100        50000
+                                     2      102    3000000         80        37500
+                                     3      201    4200000        120        35000
+                                     4      202    2500000         50        50000
+

@@ -1,0 +1,16 @@
+                                                   The Jenner System             14:34 Saturday, December 19, 2026     1
+
+                                  Obs    county    townships    code    precp    temp
+
+                                   1       A         North       101     11.5    22.6
+                                   2       A         South       102      8.0    21.0
+                                   3       B         East        201     15.0    20.5
+                                   4       B         West        202     10.5    20.0
+
+                                                   The Jenner System             14:34 Saturday, December 19, 2026     2
+
+                                          Obs    county      precp       temp
+
+                                           1       A       10.3333    22.0667
+                                           2       B       12.0000    20.1667
+
