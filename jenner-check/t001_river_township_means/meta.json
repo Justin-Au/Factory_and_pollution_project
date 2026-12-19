@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_river_township_means",
+  "source_file": "data cleaning.sas",
+  "source_blob_sha": "16a3e82df2fa7b7ad3106b66050a57575536b023",
+  "source_commit": "531907b799fcd735b61fb248767cb0f845db9912",
+  "notes": "river block: PROC MEANS by code/station, _TYPE_ splits into township and station tables; 7 sample rows replace f2017.river; libname redirected to current dir"
+}

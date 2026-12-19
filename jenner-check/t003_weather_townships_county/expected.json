@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-19T14:35:05.249420Z",
+  "_captured_run_id": "r_1c9ec2bc8a824c14974fdff5ef1b065e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set F2017.WEATHER3 has 6 observations and 6 variables.",
+    "NOTE: There were 6 observations read from the data set F2017.WEATHER3.",
+    "NOTE: The data set F2017.WEATHER3_MEAN has 11 observations and 8 variables.",
+    "NOTE: There were 11 observations read from the data set F2017.WEATHER3_MEAN."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

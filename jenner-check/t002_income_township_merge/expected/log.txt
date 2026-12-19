@@ -1,0 +1,105 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* source: data cleaning.sas, income block. Sample rows stand in for f2017.income and f2017.townships_code */
+5          libname f2017 '.';
+NOTE: Libref F2017 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_774af26b11344d97b32f3838b2fecab7
+6
+7          data f2017.townships_code;
+8          input county $ townships $ code;
+9          datalines;
+14         ;
+15         run;
+
+NOTE: The data set F2017.TOWNSHIPS_CODE has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16
+17         data f2017.income;
+18         input county $ townships $ sum household_units;
+19         datalines;
+24         ;
+25         run;
+
+NOTE: The data set F2017.INCOME has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26
+27         proc sort data=f2017.income; by county townships; run;
+NOTE: There were 4 observations read from the data set F2017.INCOME.
+NOTE: The data set F2017.INCOME has 4 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28         proc sort data=f2017.townships_code; by county townships; run;
+NOTE: There were 4 observations read from the data set F2017.TOWNSHIPS_CODE.
+NOTE: The data set F2017.TOWNSHIPS_CODE has 4 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29
+30         data f2017.income;
+31
+32         merge f2017.income(in=a) f2017.townships_code(in=b);
+33         by county townships;
+34         if a;
+35         run;
+
+NOTE: There were 4 observations read from the data set F2017.INCOME.
+NOTE: There were 4 observations read from the data set F2017.TOWNSHIPS_CODE.
+NOTE: The data set F2017.INCOME has 4 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+36
+37         proc means data=f2017.income noprint;
+38         class code;
+39         output out=f2017.income_sum sum=;
+40         run;
+NOTE: There were 4 observations read from the data set F2017.INCOME.
+NOTE: The data set F2017.INCOME_SUM has 5 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41
+42         data f2017.income_sum;
+43         set f2017.income_sum;
+44         if _TYPE_=0 then delete;
+45         drop _TYPE_ _FREQ_ mean;
+46         income_mean = sum/household_units;
+47         run;
+WARNING: The variable mean in the DROP, KEEP, or RENAME list has never been referenced.
+
+NOTE: There were 5 observations read from the data set F2017.INCOME_SUM.
+NOTE: The data set F2017.INCOME_SUM has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+48
+49         proc print data=f2017.income_sum; run;
+
+NOTE: There were 4 observations read from the data set F2017.INCOME_SUM.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

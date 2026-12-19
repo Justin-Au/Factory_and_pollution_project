@@ -1,0 +1,32 @@
+                                                   The Jenner System             14:34 Saturday, December 19, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                         Cumulative    Cumulative
+                       river_pollution_index    Frequency     Percent     Frequency      Percent
+                       --------------------------------------------------------------------------
+                                         1.8           1       25.00             1        25.00
+                                         2.2           1       25.00             2        50.00
+                                         2.9           1       25.00             3        75.00
+                                         3.3           1       25.00             4       100.00
+
+                                                 Frequency Missing = 1
+                                                   The Jenner System             14:34 Saturday, December 19, 2026     2
+
+                                                                                 river_
+                            Obs    code    arsenic     copper       zinc    pollution_index
+
+                             1      100      0.6      1.23333    3.00000        2.20000
+                             2      200      1.0      1.06667    4.03333        3.16667
+                             3      300      0.4      0.80000    2.50000        1.80000
+
+                                                   The Jenner System             14:34 Saturday, December 19, 2026     3
+
+                                       station_                                      river_
+                        Obs    code     number     arsenic    copper    zinc    pollution_index
+
+                         1      100        1         0.6       1.30      3.1          2.2
+                         2      200        3         1.0       0.95      4.1          3.3
+                         3      200        4         1.0       1.30      3.9          2.9
+                         4      300        5         0.4       0.80      2.5          1.8
+

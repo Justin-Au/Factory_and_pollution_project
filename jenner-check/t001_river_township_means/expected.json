@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-19T14:35:05.217796Z",
+  "_captured_run_id": "r_a2376522c318472883f2539334dd8845",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set F2017.RIVER has 7 observations and 7 variables.",
+    "NOTE: There were 7 observations read from the data set F2017.RIVER.",
+    "NOTE: The data set F2017.RIVER_MEAN has 14 observations and 8 variables.",
+    "NOTE: There were 14 observations read from the data set F2017.RIVER_MEAN."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
